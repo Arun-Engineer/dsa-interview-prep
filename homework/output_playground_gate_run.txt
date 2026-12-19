@@ -1,0 +1,62 @@
+(.venv) PS \quickcart-support-copilot> python playground_gate_run.py
+abstain 0.7717180848121643 True True [] I dont know based on our policies. Let me connect with a sup
+answer 0.4106292128562927 False False ['refunds.md > Refund timelines'] A UPI refund takes 2–4 hours after approval.
+abstain 0.7042301297187805 True True [] I dont know based on our policies. Let me connect with a sup
+answer 0.3913896083831787 False False ['refunds.md > Perishable items'] Yes, you can get a refund on spoiled milk if you report it w
+answer 0.5304248332977295 False False ['[refunds.md > Damaged or missing items]'] You have 24 hours to report a missing item.
+abstain 0.5385551452636719 False True [] I dont know
+abstain 0.4200390577316284 False True [] I dont know
+abstain 0.7269204258918762 True True [] I dont know based on our policies. Let me connect with a sup
+answer 0.36615437269210815 False False ['[delivery.md > Delivery charges]'] The minimum order value for free delivery is ₹499.
+answer 0.4745521545410156 False False ['[delivery.md > Late delivery compensation]'] Yes, you can request ₹50 in QuickCart wallet credit within 2
+answer 0.3857589364051819 False False ['[delivery.md > Delivery slots]'] You can book a scheduled delivery slot up to 2 days in advan
+answer 0.5469096899032593 False False ['substitutions.md > Accepting or rejecting substitutions'] You have 5 minutes to accept or reject the proposed replacem
+answer 0.28505444526672363 False False ['substitutions.md > Price differences'] No, QuickCart can only offer a replacement that costs more i
+answer 0.39151376485824585 False False ['substitutions.md > Accepting or rejecting substitutions'] If you reject a proposed substitution or do not respond with
+answer 0.26788097620010376 False False ['cancellations.md > Cancellation before packing'] Yes, you can cancel your order before packing without paying
+answer 0.20468252897262573 False False ['cancellations.md > Cancellation after packing'] The cancellation fee for a prepaid order worth ₹30 after pac
+answer 0.20255792140960693 False False ['[cancellations.md > Automatic cancellation]'] QuickCart automatically cancels an order if the store cannot
+answer 0.30828940868377686 False False ['[payments.md > Cash-on-delivery limits]'] The maximum payable order amount allowed for COD is ₹1,500, 
+answer 0.34468549489974976 False False ['payments.md > Failed payments and auto-reversal'] Failed payments with a deduction are automatically reversed 
+answer 0.3591843247413635 False False ['[payments.md > QuickCart wallet]'] No, wallet credits cannot be withdrawn as cash.
+
+
+from app.vector_store import  search
+from app.rag import answer_question
+
+GATE_QUESTIONS = [
+    {"question": "Do you sell electronics?", "expected": "abstain"},
+    {"question": "How long does a UPI refund take?", "expected": "answer"},
+    {"question": "My stuff hasn't shown up at all, what do I do?", "expected": "abstain"},
+    {"question": "Can I get a refund on spoiled milk?", "expected": "answer"},
+    {"question": "How long do I have to report a missing item?", "expected": "answer"},
+    {"question": "Can I change my delivery address after the order is dispatched?", "expected": "abstain"},
+    {"question": "Can I get my COD refund to UPI instead of the wallet?", "expected": "abstain"},
+    {"question": "Can I download a GST invoice for my business purchases?", "expected": "abstain"},
+    {"question": "What is the minimum order value for free delivery?", "expected": "answer"},
+    {"question": "My order came 40 minutes late, do I get anything?", "expected": "answer"},
+    {"question": "How far in advance can I book a scheduled delivery slot?", "expected": "answer"},
+    {"question": "The shop ran out of my product and offered another one. How long do I have to decide?", "expected": "answer"},
+    {"question": "Can I accept a replacement that costs ₹60 more than the original item?", "expected": "answer"},
+    {"question": "What happens if I reject a proposed substitution?", "expected": "answer"},
+    {"question": "Can I cancel my order before packing without paying a fee?", "expected": "answer"},
+    {"question": "What is the cancellation fee for a prepaid order worth ₹30 after packing starts but before dispatch?", "expected": "answer"},
+    {"question": "When will QuickCart automatically cancel an order if the store cannot fulfil any items?", "expected": "answer"},
+    {"question": "What is the maximum payable order amount allowed for COD?", "expected": "answer"},
+    {"question": "My payment failed but the money was deducted. When will it come back?", "expected": "answer"},
+    {"question": "Can I withdraw my QuickCart wallet balance as cash?", "expected": "answer"}
+]
+
+for item in GATE_QUESTIONS:
+    question = item["question"]
+
+    hits = search(question, k=3)
+
+    if hits:
+        top_distance = hits[0]["distance"]
+    else:
+        None
+
+    result = answer_question(question)
+
+    print(item["expected"], top_distance, result["abstained"], result["needs_human"], result["citations"], result["answer"][:60])

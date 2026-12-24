@@ -1,22 +1,22 @@
-(.venv) PS \quickcart-support-copilot> python playground_gate_run.py
-abstain 0.7717180848121643 True True [] I dont know based on our policies. Let me connect with a sup
+(.venv) PS quickcart-support-copilot> python playground_gate_run.py
+abstain 0.7716948986053467 True True [] I dont know based on our policies. Let me connect with a sup
 answer 0.4106292128562927 False False ['refunds.md > Refund timelines'] A UPI refund takes 2–4 hours after approval.
-abstain 0.7042301297187805 True True [] I dont know based on our policies. Let me connect with a sup
+abstain 0.7042367458343506 True True [] I dont know based on our policies. Let me connect with a sup
 answer 0.3913896083831787 False False ['refunds.md > Perishable items'] Yes, you can get a refund on spoiled milk if you report it w
-answer 0.5304248332977295 False False ['[refunds.md > Damaged or missing items]'] You have 24 hours to report a missing item.
-abstain 0.5385551452636719 False True [] I dont know
-abstain 0.4200390577316284 False True [] I dont know
-abstain 0.7269204258918762 True True [] I dont know based on our policies. Let me connect with a sup
+answer 0.5304054021835327 False False ['[refunds.md > Damaged or missing items]'] You have 24 hours to report a missing item.
+abstain 0.5385551452636719 True True [] I dont know
+abstain 0.4200703501701355 True True [] I dont know
+abstain 0.7269713878631592 True True [] I dont know based on our policies. Let me connect with a sup
 answer 0.36615437269210815 False False ['[delivery.md > Delivery charges]'] The minimum order value for free delivery is ₹499.
-answer 0.4745521545410156 False False ['[delivery.md > Late delivery compensation]'] Yes, you can request ₹50 in QuickCart wallet credit within 2
+answer 0.4745752811431885 False False ['delivery.md > Late delivery compensation'] Yes, you can request ₹50 in QuickCart wallet credit within 2
 answer 0.3857589364051819 False False ['[delivery.md > Delivery slots]'] You can book a scheduled delivery slot up to 2 days in advan
-answer 0.5469096899032593 False False ['substitutions.md > Accepting or rejecting substitutions'] You have 5 minutes to accept or reject the proposed replacem
+answer 0.5468219518661499 False False ['substitutions.md > Accepting or rejecting substitutions'] You have 5 minutes to accept or reject the proposed replacem
 answer 0.28505444526672363 False False ['substitutions.md > Price differences'] No, QuickCart can only offer a replacement that costs more i
-answer 0.39151376485824585 False False ['substitutions.md > Accepting or rejecting substitutions'] If you reject a proposed substitution or do not respond with
-answer 0.26788097620010376 False False ['cancellations.md > Cancellation before packing'] Yes, you can cancel your order before packing without paying
-answer 0.20468252897262573 False False ['cancellations.md > Cancellation after packing'] The cancellation fee for a prepaid order worth ₹30 after pac
-answer 0.20255792140960693 False False ['[cancellations.md > Automatic cancellation]'] QuickCart automatically cancels an order if the store cannot
-answer 0.30828940868377686 False False ['[payments.md > Cash-on-delivery limits]'] The maximum payable order amount allowed for COD is ₹1,500, 
+answer 0.39156264066696167 False False ['substitutions.md > Accepting or rejecting substitutions'] If you reject a proposed substitution or do not respond with
+answer 0.26788097620010376 False False ['[cancellations.md > Cancellation before packing]'] Yes, you can cancel your order before packing without paying
+answer 0.20467978715896606 False False ['cancellations.md > Cancellation after packing'] The cancellation fee for a prepaid order worth ₹30 after pac
+answer 0.20255041122436523 False False ['[cancellations.md > Automatic cancellation]'] QuickCart automatically cancels an order if the store cannot
+answer 0.3083111643791199 False False ['[payments.md > Cash-on-delivery limits]'] The maximum payable order amount allowed for COD is ₹1,500, 
 answer 0.34468549489974976 False False ['payments.md > Failed payments and auto-reversal'] Failed payments with a deduction are automatically reversed 
 answer 0.3591843247413635 False False ['[payments.md > QuickCart wallet]'] No, wallet credits cannot be withdrawn as cash.
 

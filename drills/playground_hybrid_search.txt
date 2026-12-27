@@ -148,3 +148,34 @@ for item in GROUND_TRUTH:
 
     if vector_rank != hybrid_rank:
         print(item["question"], "| vector:", vector_rank, "| hybrid:", hybrid_rank)
+
+
+Vector only: 1.0 1.0
+Hybrid:      1.0 0.9666666666666667
+My order came 40 minutes late, do I get anything? | vector: 1 | hybrid: 2
+Late delivery compensation 0.4745521545410156
+Damaged or missing items 0.5686843395233154
+Automatic cancellation 0.6449767351150513
+Delivery slots 0.6519664525985718
+Cancellation after packing 0.6565988063812256
+------------------------------
+Cancellation before packing 3.7854953726308183
+How to raise a refund 2.081184955970704
+Damaged or missing items 1.8107711262728743
+Automatic cancellation 1.7075300651106708
+Accepting or rejecting substitutions 1.6094379124341005
+
+Vector only: 1.0 1.0
+Hybrid:      1.0 0.96875
+My order came 40 minutes late, do I get anything? | vector: 1 | hybrid: 2
+Late delivery compensation 0.4745521545410156
+Damaged or missing items 0.5686843395233154
+Automatic cancellation 0.6449767351150513
+Delivery slots 0.6519664525985718
+Cancellation after packing 0.6565988063812256
+------------------------------
+Cancellation before packing 3.7854953726308183
+How to raise a refund 2.081184955970704
+Damaged or missing items 1.8107711262728743
+Automatic cancellation 1.7075300651106708
+Accepting or rejecting substitutions 1.6094379124341005

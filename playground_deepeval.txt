@@ -8,3 +8,11 @@ Relevancy:  1.0 The score is 1.00 because the response appears fully relevant to
 question 2:
 Faithfulness:  1.0 The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job.
 Relevancy:  0.5 The score is 0.50 because the response is somewhat relevant to the question about a spending ceiling when not paying online upfront, but it does not actually answer whether a spending ceiling exists and instead only states a lack of knowledge.
+
+
+Faithfulness:  1.0 The score is 1.00 because there are no contradictions, so the actual output appears fully consistent with the retrieval context—great job keeping it faithful and aligned.
+Relevancy:  0.5 The score is 0.50 because the response at least tries to address the question, but it does not actually answer whether there is a spending ceiling when not paying online upfront. Instead, it only states a lack of knowledge, so it is somewhat relevant but not sufficiently informative to score higher.
+payments.md | QuickCart wallet | 0.6414149403572083
+payments.md | Cash-on-delivery limits | 0.6077684760093689
+payments.md | Failed payments and auto-reversal | 0.6022205948829651
+{'answer': 'I dont know based on our policies. Let me connect with a support agent.', 'citations': [], 'needs_human': True, 'abstained': True}
